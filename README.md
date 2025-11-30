@@ -4,16 +4,21 @@ This repository contains two IMU data collection and processing applications:
 
 ## 1. UDP Server with x-IMU Motion Tracking (NEW)
 
-Real-time 3D motion tracking using x-IMU algorithm with BNO055 IMU sensor via UDP protocol.
+Offline motion tracking using x-IMU algorithm with BNO055 IMU sensor. Records IMU data via UDP protocol and performs post-processing to reconstruct 3D trajectory.
 
-**📹 [Watch Demo Video](https://youtu.be/RUpNuuojN5Q)**
+[![Watch Demo Video](imu_demo_1.jpg)](https://youtu.be/RUpNuuojN5Q)
 
 *Based on the x-IMU algorithm from [xioTechnologies/Oscillatory-Motion-Tracking-With-x-IMU](https://github.com/xioTechnologies/Oscillatory-Motion-Tracking-With-x-IMU)*
+
+### System Overview
+
+![System Flow Chart](flow_chart.png)
 
 ### Features
 - Real-time UDP data reception from ESP32/BNO055
 - Automatic sensor calibration
 - x-IMU MATLAB-based offline motion tracking algorithm
+- Post-processing trajectory reconstruction with animated playback
 - 3D trajectory visualization with orientation display
 - Multiple view perspectives (3D, top, side, front)
 - ZUPT (Zero Velocity Update) for drift correction
@@ -31,7 +36,7 @@ python udp_server_ximu.py
 
 **Controls:**
 - Press 'R' to start recording (after calibration)
-- Press 'T' to stop recording and process trajectory
+- Press 'T' to stop recording and process trajectory (Replay animation)
 - Press 'C' to clear data
 
 ### Configuration
